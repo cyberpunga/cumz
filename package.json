@@ -1,5 +1,5 @@
 {
-  "name": "margen",
+  "name": "cumz",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "cf:dev": "npm run build && wrangler dev",
-    "cf:deploy": "npm run build && wrangler deploy"
+    "cf:deploy": "npm run build && wrangler deploy && wrangler pages deploy dist --project-name cumz --branch codex/cloudflare"
   },
   "dependencies": {
     "@tiptap/core": "^3.35.1",

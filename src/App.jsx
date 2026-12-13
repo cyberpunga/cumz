@@ -229,7 +229,7 @@ export default function EnginePage() {
     <main className="engine-page">
       <div className="engine-shell">
         <header className="engine-header">
-          <a className="engine-home" href="/">MARGEN</a>
+          <a className="engine-home" href="/">CUMZ</a>
           <span>ESCRITURA ASISTIDA POR CORPUS</span>
         </header>
         <section className="engine-intro">
@@ -302,7 +302,7 @@ export default function EnginePage() {
           </div>
           <p className="wtf-caveat">PRIVACIDAD Y LÍMITES · Los PDFs se procesan localmente. Los pesos de los modelos se descargan desde Hugging Face la primera vez que hacen falta. La calidad de búsqueda depende del modelo de embeddings; no hay OCR para páginas escaneadas.</p>
         </section>
-        <footer className="engine-footer">MARGEN · EXPERIMENTO LOCAL <span>DOCUMENTOS Y MEMORIA EN ESTE NAVEGADOR</span></footer>
+        <footer className="engine-footer">CUMZ · EXPERIMENTO LOCAL <span>DOCUMENTOS Y MEMORIA EN ESTE NAVEGADOR</span></footer>
       </div>
     <Chat findPassages={findPassages} compose={compose} busy={busy} setBusy={setBusy} />
     </main>
