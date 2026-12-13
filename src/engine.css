@@ -11,12 +11,38 @@
 .engine-description { color: #aaa9a2; line-height: 1.7; max-width: 580px; font-size: 15px; }
 .engine-panel { border: 1px solid #383832; background: #171715; padding: 20px; margin-bottom: 12px; }
 .panel-heading { margin-bottom: 18px; }
+.panel-title { display: inline-flex; align-items: center; gap: 7px; }
+.settings-toggle { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid #45443d; border-radius: 50%; color: #aaa9a2; background: transparent; font-size: 13px; cursor: pointer; transition: color .18s, border-color .18s, transform .18s; }
+.settings-toggle:hover, .settings-toggle[aria-expanded="true"] { color: #f2a64c; border-color: #f2a64c; transform: rotate(24deg); }
+.settings-panel { display: grid; gap: 14px; margin: 0 0 18px; padding: 16px; border: 1px solid #383832; background: #11110f; }
+.settings-panel label, .settings-panel .writing-field { display: grid; gap: 7px; color: #d6d4cc; font-size: 12px; }
+.settings-panel input, .settings-panel textarea, .settings-panel select { width: 100%; box-sizing: border-box; border: 1px solid #45443d; padding: 10px 12px; outline: none; color: #f4f0e7; background: #171715; font: 12px/1.55 'DM Mono', monospace; }
+.settings-panel input:focus, .settings-panel textarea:focus, .settings-panel select:focus { border-color: #f2a64c; }
+.settings-panel textarea { resize: vertical; }
+.prompt-editor-wrap { border: 1px solid #45443d; background: #171715; }
+.prompt-editor { min-height: 190px; padding: 12px; outline: none; color: #f4f0e7; font: 12px/1.7 'DM Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.prompt-editor p { margin: 0; }
+.prompt-editor p + p { margin-top: 1em; }
+.prompt-editor .prompt-variable { display: inline-block; margin: 0 2px; padding: 0 5px; border: 1px solid #76542f; border-radius: 4px; color: #ffc779; background: #302315; white-space: nowrap; }
+.variable-chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 9px 11px; border-top: 1px solid #383832; }
+.variable-chip { padding: 4px 8px; border: 1px solid #51402b; border-radius: 999px; color: #e8bb7e; background: #211b13; font: 10px 'DM Mono', monospace; cursor: pointer; }
+.variable-chip::before { content: "+ "; color: #f2a64c; }
+.variable-chip:hover { border-color: #f2a64c; background: #302315; }
+.settings-panel small { color: #85847d; font-size: 10px; line-height: 1.5; }
+.settings-panel code { color: #f2a64c; }
+.settings-reset { justify-self: start; padding: 7px 0; border: 0; border-bottom: 1px solid #77766f; color: #aaa9a2; background: transparent; font: 10px 'DM Mono', monospace; cursor: pointer; }
 .upload-control { display: flex; gap: 16px; align-items: center; min-height: 76px; border: 1px dashed #55544a; padding: 14px; cursor: pointer; }
 .upload-control input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .upload-mark { color: #f2a64c; font-size: 30px; }
 .upload-control strong, .upload-control small { display: block; }
 .upload-control small { color: #9b9a92; margin-top: 6px; font-size: 12px; }
 .document-list { margin-top: 14px; color: #d0cfc8; font-size: 12px; display: grid; gap: 8px; }
+.corpus-admin { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 18px; }
+.corpus-admin label { display: grid; gap: 7px; color: #aaa9a2; font-size: 11px; }
+.corpus-admin input { min-width: 0; box-sizing: border-box; border: 1px solid #45443d; padding: 10px 12px; outline: none; color: #f4f0e7; background: #10100f; font: 12px 'DM Mono', monospace; }
+.corpus-admin input:focus { border-color: #f2a64c; }
+.corpus-admin button { min-height: 38px; border: 1px solid #76542f; padding: 0 13px; color: #e8bb7e; background: #211b13; font: 9px 'DM Mono', monospace; cursor: pointer; }
+.corpus-admin button:disabled { opacity: .5; cursor: wait; }
 .status-dot { display: inline-block; height: 6px; width: 6px; margin-right: 10px; border-radius: 50%; background: #9bc484; }
 .prompt-form label { display: block; color: #aaa9a2; font-size: 13px; margin-bottom: 8px; }
 .prompt-row { display: flex; gap: 10px; }
@@ -26,6 +52,7 @@
 .prompt-row button:disabled { opacity: .45; cursor: wait; }
 .engine-status { min-height: 20px; color: #aaa9a2; font: 11px 'DM Mono', monospace; }
 .results-section, .memory-section { padding: 28px 0; border-top: 1px solid #383832; }
+.lens-empty { margin: 0; max-width: 620px; color: #92918a; font-size: 13px; line-height: 1.7; }
 .passage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .passage-card { background: #191917; border: 1px solid #32322e; padding: 15px; }
 .passage-meta { display: flex; justify-content: space-between; gap: 8px; color: #f2a64c; font: 9px 'DM Mono', monospace; }
@@ -61,4 +88,8 @@
 .memory-list article p { grid-column: 2; margin: 0; color: #aaa9a2; font-size: 12px; }
 .engine-footer { padding: 22px 0; border-top: 1px solid #383832; font-size: 9px; }
 .engine-footer span { color: #77766f; }
-@media (max-width: 620px) { .engine-page { padding-right: 16px; padding-left: 16px; } .engine-intro { padding-top: 44px; } .engine-panel { padding: 15px; } .passage-grid, .wtf-grid { grid-template-columns: 1fr; } .prompt-row { flex-direction: column; } .prompt-row button { min-height: 44px; } .panel-heading { font-size: 9px; } .memory-list article { grid-template-columns: 75px 1fr; } .engine-footer { gap: 12px; align-items: flex-start; flex-direction: column; } }
+@media (max-width: 620px) { .engine-page { padding-right: 16px; padding-left: 16px; } .engine-intro { padding-top: 44px; } .engine-panel { padding: 15px; } .passage-grid, .wtf-grid { grid-template-columns: 1fr; } .prompt-row { flex-direction: column; } .prompt-row button { min-height: 44px; } .corpus-admin { grid-template-columns: 1fr; } .panel-heading { font-size: 9px; } .memory-list article { grid-template-columns: 75px 1fr; } .engine-footer { gap: 12px; align-items: flex-start; flex-direction: column; } }
+.catalog > div { display:flex; gap:14px; align-items:center; justify-content:space-between; border-top:1px solid #383832; padding:14px 0; font-size:14px; overflow-wrap:anywhere }
+.catalog small { display:block; color:#aaa9a2; margin-top:5px }
+.catalog button { background:none; color:#f2a64c; border:none; padding:8px 0; cursor:pointer; font:12px 'DM Mono',monospace }
+.catalog button:disabled { opacity:.45; cursor:default }

@@ -1,0 +1,20 @@
+name = "margen"
+main = "worker/index.js"
+compatibility_date = "2026-12-07"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[ai]
+binding = "AI"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "margen-index"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "margen-corpus"
+database_id = "dd924df9-ddfd-426c-a9b0-8387676805c1"
