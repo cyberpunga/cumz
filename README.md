@@ -1,4 +1,4 @@
-# Margen
+# cumz
 
 A browser application for experimenting with document-grounded creative writing. It extracts text from local PDFs, ranks passages by embedding similarity, prompts a small language model to write from those passages, and stores poems with their source references in browser-local memory.
 
