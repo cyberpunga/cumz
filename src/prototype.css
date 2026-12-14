@@ -1,7 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&display=swap');
+@import "./theme.css";
 :root { color-scheme: dark; }
 body { margin: 0; }
-.prototype-app { --bg: #211f1c; --sidebar: #191815; --surface: #2c2925; --line: #423c33; --text: #f0e9dc; --muted: #b6ac9c; --amber: #ffbd59; display: grid; grid-template-columns: 248px minmax(0,1fr); height: 100dvh; overflow: hidden; background: var(--bg); color: var(--text); font: 13px/1.6 'DM Mono',monospace; }
+.prototype-app { --bg: var(--cumz-bg); --sidebar: var(--cumz-sidebar); --surface: var(--cumz-surface); --line: var(--cumz-line); --text: var(--cumz-text); --muted: var(--cumz-muted); --amber: var(--cumz-amber); display: grid; grid-template-columns: 248px minmax(0,1fr); height: 100dvh; overflow: hidden; background: var(--bg); color: var(--text); font: 13px/1.6 'DM Mono',monospace; }
 .prototype-app * { box-sizing: border-box; }
 .prototype-app button, .prototype-app textarea { font: inherit; }
 .prototype-app button { cursor: pointer; }

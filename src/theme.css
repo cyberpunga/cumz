@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&display=swap');
+:root {
+  color-scheme: dark;
+  --cumz-bg: #211f1c;
+  --cumz-sidebar: #191815;
+  --cumz-surface: #2c2925;
+  --cumz-line: #423c33;
+  --cumz-text: #f0e9dc;
+  --cumz-muted: #b6ac9c;
+  --cumz-amber: #ffbd59;
+  --cumz-body: 'DM Mono', monospace;
+  --cumz-display: 'Press Start 2P', monospace;
+}
+body { margin: 0; }
