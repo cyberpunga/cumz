@@ -1,0 +1,28 @@
+schema_version: 1
+slug: cumz
+name: CUMZ
+one_liner: A poetry experiment inhabiting a familiar chat product.
+tagline: ""
+archetype: ""
+status: draft
+stage: ""
+industry: ""
+languages: [es]
+links:
+  domain: ""
+  repo: ""
+created: 2026-12-14
+updated: 2026-12-14
+version: 1
+artifacts:
+  context: true
+  naming: false
+  strategy: false
+  architecture: false
+  identity: false
+  voice: false
+  messaging: false
+  positioning: false
+  story: false
+  guidelines: false
+  audit: false
