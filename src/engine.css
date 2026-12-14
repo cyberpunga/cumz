@@ -43,6 +43,12 @@
 .corpus-admin input:focus { border-color: #f2a64c; }
 .corpus-admin button { min-height: 38px; border: 1px solid #76542f; padding: 0 13px; color: #e8bb7e; background: #211b13; font: 9px 'DM Mono', monospace; cursor: pointer; }
 .corpus-admin button:disabled { opacity: .5; cursor: wait; }
+.save-progress { display: grid; gap: 7px; margin-top: 14px; padding: 12px 13px; border: 1px solid #604321; background: #100c09; color: #e2c58d; font: 11px/1.5 'DM Mono', monospace; }
+.save-progress-label { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.save-progress-label strong { flex: 0 0 auto; color: #ffbf4d; font-weight: 500; }
+.save-progress-track { height: 8px; overflow: hidden; border: 1px solid #57401f; background: #21180d; }
+.save-progress-track span { display: block; height: 100%; background: #f2a64c; transition: width .2s ease-out; }
+.save-progress small { color: #b7a17d; font-size: 10px; }
 .status-dot { display: inline-block; height: 6px; width: 6px; margin-right: 10px; border-radius: 50%; background: #9bc484; }
 .prompt-form label { display: block; color: #aaa9a2; font-size: 13px; margin-bottom: 8px; }
 .prompt-row { display: flex; gap: 10px; }

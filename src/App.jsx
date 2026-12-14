@@ -37,6 +37,7 @@ export default function EnginePage() {
   const [documents, setDocuments] = useState(null);
   const [manage, setManage] = useState(false);
   const [notice, setNotice] = useState("");
+  const [saveProgress, setSaveProgress] = useState(null);
 
   async function refreshDocuments() {
     try {
@@ -206,12 +207,19 @@ export default function EnginePage() {
     if (!chunks.length) return;
     window.localStorage.setItem(CURATOR_KEY, curatorToken.trim());
     setBusy(true);
+    setStatus("Guardando pasajes y preparando la búsqueda compartida…");
+    setProgress("");
+    const batchSize = 24;
+    const totalBatches = Math.ceil(chunks.length / batchSize);
+    let completedBatches = 0;
+    let indexed = 0;
+    setSaveProgress({ completedBatches, totalBatches, indexed, totalPassages: chunks.length });
     try {
-      let indexed = 0;
-      for (let offset = 0; offset < chunks.length; offset += 24) {
-        const { indexed: count } = await sendCorpus(chunks.slice(offset, offset + 24), curatorToken.trim());
+      for (let offset = 0; offset < chunks.length; offset += batchSize) {
+        const { indexed: count } = await sendCorpus(chunks.slice(offset, offset + batchSize), curatorToken.trim());
         indexed += count;
-        setProgress(`${indexed}/${chunks.length} fragmentos`);
+        completedBatches += 1;
+        setSaveProgress({ completedBatches, totalBatches, indexed, totalPassages: chunks.length });
       }
       setPassages([]);
       setNotice("Documentos guardados. La búsqueda puede tardar unos segundos en actualizarse.");
@@ -222,6 +230,7 @@ export default function EnginePage() {
       await refreshDocuments();
       setBusy(false);
       setProgress("");
+      setSaveProgress(null);
     }
   }
 
@@ -260,6 +269,13 @@ export default function EnginePage() {
           </label>
           {passages.length > 0 && <div className="document-list">{Array.from(new Map(passages.map((p) => [p.documentId, p.title])).entries()).map(([id, title]) => <div key={id}><span className="status-dot" />{title}</div>)}</div>}
           {passages.length > 0 && <div className="corpus-admin"><button type="button" onClick={saveCorpus} disabled={busy || !curatorToken.trim() || !passages.some((page) => page.chunks.length)}>{busy ? "GUARDANDO…" : "GUARDAR CORPUS COMPARTIDO ↗"}</button></div>}
+          {saveProgress && <div className="save-progress" role="status" aria-live="polite">
+            <div className="save-progress-label"><span>Guardando pasajes en la biblioteca</span><strong>Lote {saveProgress.completedBatches} de {saveProgress.totalBatches}</strong></div>
+            <div className="save-progress-track" role="progressbar" aria-label="Progreso de guardado" aria-valuemin="0" aria-valuemax={saveProgress.totalBatches} aria-valuenow={saveProgress.completedBatches} aria-valuetext={`${saveProgress.completedBatches} de ${saveProgress.totalBatches} lotes`}>
+              <span style={{ width: `${(saveProgress.completedBatches / saveProgress.totalBatches) * 100}%` }} />
+            </div>
+            <small>{saveProgress.indexed.toLocaleString("es-CL")} de {saveProgress.totalPassages.toLocaleString("es-CL")} pasajes enviados. Cada lote contiene hasta 24 pasajes.</small>
+          </div>}
           </>}
         </section>
         <section className="engine-panel prompt-panel">
