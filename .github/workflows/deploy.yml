@@ -24,10 +24,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --onnxruntime-node-install-cuda=skip
-      - run: npm run build
+      - run: npm run build:github-pages
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist-github-pages
   deploy:
     environment:
       name: github-pages

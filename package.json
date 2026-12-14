@@ -8,7 +8,10 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "cf:dev": "npm run build && wrangler dev",
-    "cf:deploy": "npm run build && wrangler deploy && wrangler pages deploy dist --project-name cumz --branch codex/cloudflare"
+    "cf:deploy": "npm run build && wrangler deploy && wrangler pages deploy dist --project-name cumz --branch codex/cloudflare",
+    "dev:github-pages": "vite --config vite.github-pages.config.js",
+    "build:github-pages": "vite build --config vite.github-pages.config.js",
+    "preview:github-pages": "vite preview --config vite.github-pages.config.js --host 127.0.0.1 --port 5174"
   },
   "dependencies": {
     "@tiptap/core": "^3.35.1",
