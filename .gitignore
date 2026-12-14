@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .vite/
+.wrangler/
 .env
+.dev.vars*
 .DS_Store
 *.log

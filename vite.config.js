@@ -3,5 +3,13 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/cumz/",
+  base: "/",
+  server: {
+    proxy: {
+      "/api": {
+        target: process.env.VITE_API_PROXY_TARGET || "https://margen.hola-011.workers.dev",
+        changeOrigin: true,
+      },
+    },
+  },
 });
