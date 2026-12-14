@@ -46,13 +46,13 @@ export default function Chat({ findPassages, compose, busy, setBusy }) {
     }
   }
 
-  return <aside className="chat" aria-label="Chat con cumz" onKeyDown={e => {
+  return <aside className="chat" aria-label="Chat con CUMZ" onKeyDown={e => {
     if (open && e.key === "Escape") close();
   }}>
     {open && <section id="chat-panel">
-      <header><strong>cumz</strong><button aria-label="Cerrar chat" onClick={close}>×</button></header>
+      <header><strong>CUMZ</strong><button aria-label="Cerrar chat" onClick={close}>×</button></header>
       <div className="chat-log" ref={log} role="log" aria-label="Conversación">
-        {!turns.length && <p>¿Qué tienes en mente? Te respondo en verso con lo que he leído en el corpus.</p>}
+        {!turns.length && <p>Cuéntame una idea o hazme una pregunta. Buscaré pasajes relacionados en los PDFs y escribiré un poema con ellos. Puedes abrir las referencias para ver de dónde vienen.</p>}
         {turns.map(({ query, poem, sources, error }, i) => <div key={i}>
           <p className="chat-question">{query}</p>
           {error && <p role="alert">{error}</p>}
@@ -73,11 +73,12 @@ export default function Chat({ findPassages, compose, busy, setBusy }) {
         <button disabled={busy || !draft.trim()} aria-label="Enviar mensaje">↑</button>
       </form>
     </section>}
-    <button className="chat-launch" ref={launcher} aria-label={open ? "Minimizar chat" : "Abrir chat con cumz"}
+    <button className="chat-launch" ref={launcher} aria-label={open ? "Cerrar chat con CUMZ" : "Abrir chat con CUMZ"}
       aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
         <path d={open ? "M5 9l7 7 7-7" : "M6 3h12a3 3 0 013 3v10a3 3 0 01-3 3h-6l-6 3v-3a3 3 0 01-3-3V6a3 3 0 013-3z M8 9h8 M8 13h5"}/>
       </svg>
+      <span>{open ? "Cerrar" : "Habla con CUMZ"}</span>
     </button>
   </aside>;
 }

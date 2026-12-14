@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap');
 
 .engine-page { min-height: 100vh; background: #10100f; color: #efeee9; font-family: 'DM Sans', sans-serif; padding: 0 24px 48px; box-sizing: border-box; }
 .engine-shell { max-width: 920px; margin: 0 auto; }
@@ -12,8 +12,10 @@
 .engine-panel { border: 1px solid #383832; background: #171715; padding: 20px; margin-bottom: 12px; }
 .panel-heading { margin-bottom: 18px; }
 .panel-title { display: inline-flex; align-items: center; gap: 7px; }
-.settings-toggle { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid #45443d; border-radius: 50%; color: #aaa9a2; background: transparent; font-size: 13px; cursor: pointer; transition: color .18s, border-color .18s, transform .18s; }
-.settings-toggle:hover, .settings-toggle[aria-expanded="true"] { color: #f2a64c; border-color: #f2a64c; transform: rotate(24deg); }
+.settings-toggle { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; border: 1px solid #45443d; border-radius: 999px; padding: 7px 11px; color: #c7c5bc; background: #11110f; font: 10px 'DM Sans', sans-serif; cursor: pointer; transition: color .18s, border-color .18s, background .18s; }
+.settings-toggle span { font-size: 13px; }
+.settings-toggle:hover, .settings-toggle[aria-expanded="true"] { color: #f2a64c; border-color: #f2a64c; background: #211b13; }
+.section-help { max-width: 680px; margin: -4px 0 16px; color: #aaa9a2; font-size: 13px; line-height: 1.65; }
 .settings-panel { display: grid; gap: 14px; margin: 0 0 18px; padding: 16px; border: 1px solid #383832; background: #11110f; }
 .settings-panel label, .settings-panel .writing-field { display: grid; gap: 7px; color: #d6d4cc; font-size: 12px; }
 .settings-panel input, .settings-panel textarea, .settings-panel select { width: 100%; box-sizing: border-box; border: 1px solid #45443d; padding: 10px 12px; outline: none; color: #f4f0e7; background: #171715; font: 12px/1.55 'DM Mono', monospace; }
@@ -93,3 +95,172 @@
 .catalog small { display:block; color:#aaa9a2; margin-top:5px }
 .catalog button { background:none; color:#f2a64c; border:none; padding:8px 0; cursor:pointer; font:12px 'DM Mono',monospace }
 .catalog button:disabled { opacity:.45; cursor:default }
+
+/* Cumatrón's space arcade, tuned for a readable writing tool. */
+.engine-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 76% 5%, rgba(112, 8, 5, .2), transparent 35%),
+    radial-gradient(ellipse at 8% 42%, rgba(88, 13, 8, .13), transparent 28%),
+    #080706;
+  color: #f4eee0;
+}
+.engine-page::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .72;
+  background-image:
+    radial-gradient(1px 1px at 7% 13%, #fff5d8 99%, transparent),
+    radial-gradient(1.5px 1.5px at 16% 71%, #ffe8b2 99%, transparent),
+    radial-gradient(1px 1px at 27% 35%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 38% 82%, #ffdb9a 99%, transparent),
+    radial-gradient(1px 1px at 47% 18%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 58% 57%, #fff3d6 99%, transparent),
+    radial-gradient(1px 1px at 69% 31%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 78% 88%, #ffe8b2 99%, transparent),
+    radial-gradient(1px 1px at 91% 12%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 96% 64%, #fff4dc 99%, transparent);
+}
+.engine-shell { position: relative; max-width: 1000px; }
+.engine-header { border-bottom-color: #40230f; }
+.engine-header .engine-home {
+  color: #ffad00;
+  font: 14px 'Press Start 2P', 'DM Mono', monospace;
+  letter-spacing: 0;
+  text-shadow: 2px 2px 0 #7d1a08;
+}
+.engine-header > span { color: #c49b5b; }
+.engine-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+  align-items: center;
+  gap: 28px;
+  max-width: none;
+  padding: 58px 0 38px;
+}
+.engine-intro-copy { max-width: 590px; }
+.engine-intro h1 {
+  margin-top: 0;
+  color: #fff3d7;
+  font-size: clamp(40px, 5.6vw, 64px);
+  letter-spacing: -.045em;
+}
+.engine-description { max-width: 62ch; color: #c8bca6; }
+.orbit-art { margin: 0 -20px 0 0; }
+.orbit-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 18px rgba(82, 8, 4, .35));
+}
+.engine-panel {
+  border-color: #4c341b;
+  border-radius: 3px;
+  background: rgba(17, 13, 10, .96);
+  box-shadow: 0 9px 26px rgba(0, 0, 0, .3);
+}
+.panel-heading { color: #d3a34c; }
+.section-help, .engine-description, .lens-note, .lens-empty, .memory-empty { color: #c2b49d; }
+.settings-toggle { border-color: #64421d; color: #d7bd8a; background: #100c09; }
+.settings-toggle:hover, .settings-toggle[aria-expanded="true"] { color: #ffc34d; border-color: #f4a600; background: #24150a; }
+.settings-panel { border-color: #57391a; background: #0b0908; }
+.upload-control { border-color: #8b5e21; background: rgba(46, 27, 9, .25); }
+.upload-control:hover { border-color: #ffb100; background: rgba(64, 35, 7, .42); }
+.upload-mark { color: #ffb000; }
+.prompt-row input { border-color: #604322; background: #0a0807; }
+.prompt-row input:focus, .settings-panel input:focus, .settings-panel textarea:focus, .settings-panel select:focus { border-color: #ffb000; box-shadow: 0 0 0 2px rgba(255, 176, 0, .16); }
+.prompt-row button, .compose-button {
+  color: #1a1004;
+  background: #ffb000;
+  font-weight: 600;
+}
+.prompt-row button:hover:not(:disabled), .compose-button:hover:not(:disabled) { background: #ffd05a; }
+.catalog > div { border-top-color: #3c2814; }
+.catalog small, .settings-panel small { color: #b5a58a; }
+.passage-card, .wtf-grid article { border-color: #45301a; background: #120e0b; }
+.passage-meta { color: #ffb52c; }
+.passage-card p, .wtf-grid p, .poem-section li p { color: #ddd0b8; }
+.poem-section {
+  border: 1px solid #5c3d16;
+  border-top: 2px solid #e69a00;
+  border-radius: 3px;
+  background: #171009;
+}
+.poem-section summary, .settings-reset { color: #ffc04a; }
+.poem-section details { border-top-color: #503717; }
+.results-section, .memory-section, .wtf-section, .engine-footer { border-color: #3e2916; }
+.memory-list article { border-bottom-color: #392719; }
+.memory-list article span, .engine-footer span { color: #ad9775; }
+.wtf-caveat { color: #b19b78; }
+.no-results { border-color: #77511e; background: #171009; color: #e6d5b3; }
+.engine-page ::selection { color: #130d05; background: #f6b41d; }
+.engine-page :focus-visible { outline: 2px solid #ffc04a; outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .engine-intro { grid-template-columns: 1fr; gap: 8px; padding-top: 44px; }
+  .engine-intro-copy { max-width: 660px; }
+  .orbit-art { width: min(100%, 390px); margin: -12px auto -18px; }
+}
+html, body, #root { min-height: 100%; margin: 0; }
+body { background: #080706; }
+html { scrollbar-color: #76501f #100c09; }
+.engine-page::-webkit-scrollbar { width: 10px; }
+.engine-page::-webkit-scrollbar-track { background: #100c09; }
+.engine-page::-webkit-scrollbar-thumb { border: 2px solid #100c09; border-radius: 2px; background: #76501f; }
+@media (max-width: 620px) {
+  .engine-header .engine-home { font-size: 11px; }
+  .engine-header > span { font-size: 8px; }
+  .engine-intro h1 { font-size: clamp(39px, 11vw, 54px); }
+  .orbit-art { width: min(100%, 360px); }
+}
+
+/* The type system carries the arcade identity; reading stays monospace. */
+.engine-page { font-family: 'DM Mono', monospace; }
+.engine-page p,
+.engine-page label,
+.engine-page input,
+.engine-page textarea,
+.engine-page select,
+.engine-page button { font-family: 'DM Mono', monospace; }
+.engine-intro h1 {
+  font: clamp(18px, 2.8vw, 28px)/1.8 'Press Start 2P', 'DM Mono', monospace;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.engine-description { font: 14px/1.8 'DM Mono', monospace; }
+.section-help, .lens-note, .lens-empty, .memory-empty { font: 13px/1.75 'DM Mono', monospace; }
+.panel-heading > span:first-child {
+  color: #e1ad43;
+  font: 8px/1.8 'Press Start 2P', 'DM Mono', monospace;
+  letter-spacing: 0;
+}
+.wtf-intro h2 {
+  color: #fff0cd;
+  font: clamp(11px, 1.35vw, 14px)/1.8 'Press Start 2P', 'DM Mono', monospace;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.wtf-grid h3 {
+  color: #ffe1a3;
+  font: 11px/1.8 'Press Start 2P', 'DM Mono', monospace;
+  text-transform: uppercase;
+}
+.wtf-intro p, .wtf-grid p { font: 13px/1.8 'DM Mono', monospace; color: #d0c0a5; }
+.passage-card p { font: 13px/1.75 'DM Mono', monospace; color: #e0d2b8; }
+.poem-section pre { font-family: 'DM Mono', monospace; }
+.engine-header .engine-home { font-size: 18px; }
+@media (max-width: 720px) {
+  .engine-intro h1 { font-size: clamp(18px, 3.2vw, 24px); }
+  .wtf-intro h2 { font-size: 11px; }
+}
+@media (max-width: 620px) {
+  .engine-header .engine-home { font-size: 14px; }
+  .engine-intro h1 { font-size: 18px; }
+  .engine-description { font-size: 12px; line-height: 1.85; }
+  .panel-heading > span:first-child { font-size: 7px; }
+  .wtf-grid h3 { font-size: 10px; }
+}
