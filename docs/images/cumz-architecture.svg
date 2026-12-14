@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="title desc">
+  <title id="title">CUMZ system architecture</title>
+  <desc id="desc">Browsers use a shared Cloudflare Worker API. The Worker connects to Workers AI, D1, and Vectorize. Poems and preferences stay in each browser; the corpus is shared.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#f2a64c"/></marker>
+    <marker id="arrow-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#9b8a72"/></marker>
+    <style>
+      .bg{fill:#100d0b}.card{fill:#1c1712;stroke:#76542f;stroke-width:2}.cloud{fill:#17140f;stroke:#bf8d45;stroke-width:2;stroke-dasharray:8 6}.local{fill:#14110f;stroke:#8d7561;stroke-width:2}.title{font:700 24px system-ui,sans-serif;fill:#ffe0a6}.head{font:700 17px system-ui,sans-serif;fill:#ffbf4d}.body{font:15px system-ui,sans-serif;fill:#eee3d1}.small{font:13px system-ui,sans-serif;fill:#c9b99e}.tag{font:700 11px system-ui,sans-serif;letter-spacing:1.2px;fill:#ffbf4d}.line{fill:none;stroke:#f2a64c;stroke-width:3;marker-end:url(#arrow)}.dashed{fill:none;stroke:#9b8a72;stroke-width:2.5;stroke-dasharray:7 6;marker-end:url(#arrow-muted)}
+    </style>
+  </defs>
+  <rect class="bg" width="1120" height="620" rx="20"/>
+  <text x="40" y="48" class="title">CUMZ / SYSTEM ARCHITECTURE</text>
+
+  <rect x="36" y="90" width="300" height="450" rx="18" class="local"/>
+  <text x="60" y="124" class="tag">ON EACH PERSON'S DEVICE</text>
+  <rect x="60" y="148" width="252" height="150" rx="12" class="card"/>
+  <text x="80" y="179" class="head">CUMZ in the browser</text>
+  <text x="80" y="207" class="body">PDF.js reads the original PDF</text>
+  <text x="80" y="230" class="body">Search and writing interface</text>
+  <text x="80" y="253" class="body">Local poems and preferences</text>
+  <text x="80" y="278" class="small">Original PDF stays on this device</text>
+  <rect x="60" y="326" width="252" height="92" rx="12" class="card"/>
+  <text x="80" y="359" class="head">localStorage</text>
+  <text x="80" y="385" class="body">Poem history · prompts · models</text>
+  <text x="80" y="406" class="small">Private to this browser</text>
+  <rect x="60" y="446" width="252" height="66" rx="12" class="card"/>
+  <text x="80" y="474" class="body">Curator sends passage text</text>
+  <text x="80" y="497" class="small">Only when saving the corpus</text>
+
+  <path d="M336 226H425" class="line"/>
+  <text x="344" y="206" class="small">API requests</text>
+  <path d="M336 478H425" class="line"/>
+  <text x="344" y="458" class="small">Passages + labels</text>
+
+  <rect x="425" y="90" width="660" height="450" rx="24" class="cloud"/>
+  <text x="455" y="126" class="tag">SHARED CLOUDFLARE SERVICE</text>
+  <rect x="470" y="158" width="570" height="116" rx="14" class="card"/>
+  <text x="496" y="192" class="head">Cloudflare Worker</text>
+  <text x="496" y="220" class="body">API: /index · /search · /write · /documents · /remove</text>
+  <text x="496" y="248" class="small">Validates curator key · coordinates AI and storage</text>
+
+  <path d="M590 274V316" class="line"/>
+  <rect x="468" y="318" width="244" height="148" rx="14" class="card"/>
+  <text x="492" y="353" class="head">Workers AI</text>
+  <text x="492" y="383" class="body">Embeds passages</text>
+  <text x="492" y="407" class="body">Embeds search queries</text>
+  <text x="492" y="437" class="body">Writes new poems</text>
+
+  <path d="M821 274V316" class="line"/>
+  <rect x="758" y="318" width="126" height="148" rx="14" class="card"/>
+  <text x="779" y="353" class="head">D1</text>
+  <text x="779" y="382" class="body">Active IDs</text>
+  <text x="779" y="405" class="body">Document</text>
+  <text x="779" y="428" class="body">Page catalog</text>
+
+  <path d="M973 274V316" class="line"/>
+  <rect x="906" y="318" width="134" height="148" rx="14" class="card"/>
+  <text x="926" y="353" class="head">Vectorize</text>
+  <text x="926" y="382" class="body">Passage text</text>
+  <text x="926" y="405" class="body">+ embeddings</text>
+  <text x="926" y="437" class="small">Shared search index</text>
+
+  <path d="M590 466V495H820V466" class="dashed"/>
+  <text x="600" y="522" class="small">D1 confirms which indexed passages are still active</text>
+  <text x="40" y="582" class="small">Shared: corpus passages + embeddings   /   Local: PDFs before save, poems, and preferences</text>
+</svg>

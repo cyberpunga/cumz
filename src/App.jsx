@@ -312,11 +312,11 @@ export default function EnginePage() {
           </div>
           <div className="wtf-grid">
             <article><span>01 — IMPORTAR</span><h3>Texto y fragmentos</h3><p>PDF.js extrae el texto página por página en el navegador. El código lo divide en fragmentos y conserva el nombre del documento y el número de página para mostrar sus fuentes.</p></article>
-            <article><span>02 — BUSCAR</span><h3>Similitud semántica</h3><p>Transformers.js convierte cada fragmento y tu consulta en vectores numéricos. La aplicación ordena los fragmentos por similitud. Eso encuentra proximidad estadística; no explica ni prueba una relación metafórica.</p></article>
-            <article><span>03 — GENERAR</span><h3>Contexto para el modelo</h3><p>Los fragmentos mejor puntuados y algunas palabras frecuentes de ellos se incluyen en una instrucción junto al tema. Un modelo pequeño propone un poema nuevo; todavía puede ignorar el corpus, sonar genérico o equivocarse.</p></article>
+            <article><span>02 — BUSCAR</span><h3>Similitud semántica</h3><p>Cloudflare AI convierte cada fragmento y tu consulta en vectores numéricos. Vectorize devuelve los pasajes más cercanos. La similitud encuentra proximidad estadística; no explica ni prueba una relación metafórica.</p></article>
+            <article><span>03 — GENERAR</span><h3>Contexto para el modelo</h3><p>Los pasajes mejor puntuados y algunos poemas anteriores de este navegador se incluyen en una instrucción junto al tema. Workers AI propone un poema nuevo; puede ignorar el corpus, sonar genérico o equivocarse.</p></article>
             <article><span>04 — GUARDAR</span><h3>Memoria local</h3><p>La aplicación guarda poemas, consultas y referencias de origen en localStorage. Esa memoria solo existe en este navegador y no se usa para entrenar ni actualizar el modelo.</p></article>
           </div>
-          <p className="wtf-caveat">PRIVACIDAD Y LÍMITES · Los PDFs se procesan localmente. Los pesos de los modelos se descargan desde Hugging Face la primera vez que hacen falta. La calidad de búsqueda depende del modelo de embeddings; no hay OCR para páginas escaneadas.</p>
+          <p className="wtf-caveat">PRIVACIDAD Y LÍMITES · El PDF se procesa en este navegador y el archivo original no se sube. Al guardar, sus fragmentos de texto y datos de origen se envían a Cloudflare para crear embeddings y alimentar la biblioteca compartida. Los poemas y ajustes se quedan en este navegador. No hay OCR para páginas escaneadas.</p>
         </section>
         <footer className="engine-footer">CUMZ · EXPERIMENTO LOCAL <span>DOCUMENTOS Y MEMORIA EN ESTE NAVEGADOR</span></footer>
       </div>
